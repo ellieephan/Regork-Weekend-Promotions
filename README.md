@@ -1,6 +1,6 @@
-# Regork | Weekend promotion timing
+# Regork | Weekend Promotion Timing
 
-**Yen (Ellie) Phan** · Retail analytics · Python · Scenario analysis
+**Yen (Ellie) Phan** · Retail Analytics · Python · Scenario Analysis
 
 Should Regork run the same two-hour promotion on Friday, Saturday and Sunday, or choose a different time each day?
 
@@ -19,11 +19,3 @@ I compared every contiguous two-hour window between 09:00 and midnight. The shar
 Start with the shared two-hour schedule for a pilot. The gap widens to $751.36 with three hours per day, so reconsider flexible timing for longer events. Randomly assign comparable eligible stores to the shared schedule, flexible schedule or no promotion. Compare full-week gross profit after discounts and staffing costs to detect purchases shifted from other hours.
 
 These are sales summed across the sample, not a forecast, profit estimate or measured promotion effect. Aggregate data cannot establish whether the pattern repeats every weekend. The study excludes windows crossing midnight. Confirm local sales hours and promotion rules before testing.
-
-## Data and attribution
-
-Yen (Ellie) Phan · BANA 4080 · Data Mining · University of Cincinnati. Source: Complete Journey, alcohol sales by weekday and hour from the original notebook.
-
-Run the notebook in Python 3.8+ with no external packages. It includes the 45 hourly totals in cents. The [full Regork report](https://ellieephan.github.io/Regork-Weekend-Promotions/Yen_Phan_Regork.html) documents the underlying data preparation.
-
-[Source notebook](Yen_Phan_Regork.ipynb) · The original household classification can match “No Kids” when searching for “kids.” This scheduling analysis uses only sales by weekday and hour and excludes household segmentation.
