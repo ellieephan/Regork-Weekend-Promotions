@@ -1,0 +1,45 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Regork | Weekend promotion timing</title><style>*{box-sizing:border-box}body{margin:0;background:#edf3f9;color:#102948;font:16px/1.55 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:4vw 20px}header,article{padding:clamp(20px,3vw,38px);border-radius:18px;margin-bottom:18px;background:white}header{background:linear-gradient(120deg,#081e3d,#0c4266);color:white}small{font-weight:700;letter-spacing:1.6px;font-size:12px;color:#127282}header small{color:#85e7dd}h1{font-size:clamp(28px,4vw,47px);line-height:1.1;letter-spacing:-1.5px;margin:15px 0}h2{margin:0 0 12px}p{margin:10px 0}a{color:#075a98;font-weight:600}pre{overflow:auto;background:#eff5fb;padding:18px}button{cursor:pointer;background:#e7f0fa;color:#11355b;font:bold 15px system-ui;border:none;padding:10px 16px;border-radius:8px;margin:6px 4px 0 0}button[aria-pressed=true]{background:#10777a;color:white}.row{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px}.row div{flex:1;min-width:160px}b{display:block;font-size:26px}i{display:block;height:12px;border-radius:4px;background:#147e81;margin:6px 0}i+ i{background:#aac8e8}.line{border-top:1px solid #dae6f1;padding:14px 0}footer{font-size:14px;color:#48617d;padding:10px}</style><main><header><small>REGORK &nbsp; / &nbsp; RETAIL ANALYTICS &nbsp; · &nbsp; YEN (ELLIE) PHAN</small><h1>Weekend promotion timing</h1>Should Regork run the same two-hour promotion on Friday, Saturday and Sunday, or choose a different time each day?</header><article><a href="index.html">← Dashboard</a><h2>One schedule or three?</h2>A single 21:00–23:00 window covers $18,975.62 in historical sales, just $119.23 below the flexible schedule ($19,094.85). Friday peaks later and Sunday earlier. Saturday has the same window under both plans.<p>I compared every contiguous two-hour window between 09:00 and midnight. The shared schedule maximizes total recorded alcohol sales across all three days. The flexible schedule picks each day’s highest-sales window independently. Both use six hours per weekend. I also tested three and four hours per day.</p><pre>2 hours | shared 21:00 to 23:00
+Friday     shared $6,775.03   best 22:00   $6,791.04
+Saturday   shared $7,180.85   best 21:00   $7,180.85
+Sunday     shared $5,019.74   best 20:00   $5,122.96
+Shared $18,975.62 | Flexible $19,094.85
+Gap $119.23 | Coverage 99.38%
+
+3 hours | shared 20:00 to 23:00
+Friday     shared $9,460.89   best 21:00   $10,166.48
+Saturday   shared $10,618.67   best 20:00   $10,618.67
+Sunday     shared $7,326.05   best 19:00   $7,371.82
+Shared $27,405.61 | Flexible $28,156.97
+Gap $751.36 | Coverage 97.33%
+
+4 hours | shared 20:00 to 24:00
+Friday     shared $12,852.34   best 20:00   $12,852.34
+Saturday   shared $13,878.25   best 20:00   $13,878.25
+Sunday     shared $8,898.93   best 19:00   $9,574.91
+Shared $35,629.52 | Flexible $36,305.50
+Gap $675.98 | Coverage 98.14%
+
+</pre><h2>Test design</h2>Start with the shared two-hour schedule for a pilot. The gap widens to $751.36 with three hours per day, so reconsider flexible timing for longer events. Randomly assign comparable eligible stores to the shared schedule, flexible schedule or no promotion. Compare full-week gross profit after discounts and staffing costs to detect purchases shifted from other hours.<p>These are sales summed across the sample, not a forecast, profit estimate or measured promotion effect. Aggregate data cannot establish whether the pattern repeats every weekend. The study excludes windows crossing midnight. Confirm local sales hours and promotion rules before testing.</p><details><summary>Python analysis</summary><pre># Complete Journey • Yen (Ellie) Phan · weekday-by-hour output, Friday to Sunday
+# Integer cents prevent rounding errors. The study window is 09:00 to midnight.
+sales = {&#x27;Friday&#x27;: [1199, 549, 14311, 16655, 18016, 61402, 97197, 105608, 174515, 180722, 208054, 268586, 337544, 339959, 339145], &#x27;Saturday&#x27;: [0, 1198, 5110, 26875, 52145, 100328, 183910, 225401, 221552, 340408, 265576, 343782, 362711, 355374, 325958], &#x27;Sunday&#x27;: [0, 1794, 7767, 27726, 47751, 51489, 79124, 144853, 252697, 216637, 224886, 230631, 281665, 220309, 157288]}
+assert all(len(row)==15 and min(row)&gt;=0 for row in sales.values())
+
+def compare(hours):
+    starts = range(9, 25-hours)
+    windows = {d: {s: sum(row[s-9:s-9+hours]) for s in starts}
+               for d,row in sales.items()}
+    totals = {s: sum(day[s] for day in windows.values()) for s in starts}
+    fixed = max(totals, key=totals.get)
+    flexible = sum(max(day.values()) for day in windows.values())
+    print(f&#x27;{hours} hours | shared {fixed}:00 to {fixed+hours}:00&#x27;)
+    for d,day in windows.items():
+        best = max(day, key=day.get)
+        print(f&#x27;{d:10} shared ${day[fixed]/100:,.2f}   best {best}:00   ${day[best]/100:,.2f}&#x27;)
+    print(f&#x27;Shared ${totals[fixed]/100:,.2f} | Flexible ${flexible/100:,.2f}&#x27;)
+    print(f&#x27;Gap ${(flexible-totals[fixed])/100:,.2f} | Coverage {totals[fixed]/flexible:.2%}&#x27;)
+    return totals, flexible
+
+for hours in (2,3,4):
+    result = compare(hours)
+    print()
+</pre></details></article><footer>Yen (Ellie) Phan · BANA 4080 · Data Mining · University of Cincinnati. Source: Complete Journey, alcohol sales by weekday and hour from the original notebook.</footer></main></html>
